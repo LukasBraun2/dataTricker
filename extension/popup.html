@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Chaff</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { width: 340px; margin: 14px; font: 13px/1.45 system-ui, sans-serif; }
+  h1 { font-size: 16px; margin: 0; }
+  header, .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 8px 0; }
+  input[type=number] { width: 56px; }
+  fieldset { border: 1px solid #8886; border-radius: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  #log { max-height: 190px; overflow: auto; border-top: 1px solid #8886; margin-top: 10px; padding-top: 6px; }
+  #log div { margin-bottom: 6px; overflow-wrap: anywhere; }
+  #log small { opacity: .7; display: block; }
+  #grant { width: 100%; }
+  fieldset .wide { grid-column: 1 / -1; }
+  #videos { margin-top: 8px; }
+</style>
+<header><h1>Chaff</h1><label><input type="checkbox" id="enabled"> Running</label></header>
+<button id="grant" hidden>Allow access to websites (required)</button>
+<p id="status"></p>
+<div class="row"><label for="sessionsPerDay">Decoy sessions per day</label><input type="number" id="sessionsPerDay" min="1" max="60"></div>
+<div class="row"><label for="frugalPercent">Bargain-hunter share (%)</label><input type="number" id="frugalPercent" min="0" max="100"></div>
+<div class="row"><span>Active hours (24h)</span><span><input type="number" id="startHour" min="0" max="23" aria-label="Start hour"> to <input type="number" id="endHour" min="0" max="24" aria-label="End hour"></span></div>
+<div class="row"><label for="region">Amazon and eBay region</label><select id="region"></select></div>
+<div class="row"><label><input type="checkbox" id="cleanHistory"> Keep decoys out of my browser history</label></div>
+<fieldset id="engines"><legend>Feed decoys to</legend></fieldset>
+<fieldset id="videos"><legend>Videos</legend>
+  <label><input type="checkbox" id="videoLong"> Long videos (over 20 min)</label>
+  <label><input type="checkbox" id="videoPositive"> Positive, uplifting videos</label>
+  <label class="wide"><input type="checkbox" id="videoWatcher"> Keep a muted tab playing positive educational videos</label>
+</fieldset>
+<div class="row"><button id="runNow">Run a session now</button></div>
+<div id="log"></div>
+<script type="module" src="popup.js"></script>
+</html>
