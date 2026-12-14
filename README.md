@@ -1,10 +1,12 @@
-# Chaff
+# dataTricker
 
-**Chaff is a browser extension that hides your real interests under fake browsing.**
+**dataTricker is a browser extension that hides your real interests under fake browsing.**
 
-Ad networks, search engines and shops build a profile of you from what you search, click and watch. Chaff mixes made-up activity into your real browser profile so that profile is less accurate. In one muted background tab it searches, opens a result, scrolls, follows a link or two, and leaves, a few times an hour.
+Ad networks, search engines and shops build a profile of you from what you search, click and watch. dataTricker mixes made-up activity into your real browser profile so that profile is less accurate. In one muted background tab it searches, opens a result, scrolls, follows a link or two, and leaves, a few times an hour.
 
-It is named after [chaff](https://en.wikipedia.org/wiki/Chaff_(countermeasure)), the strips of foil aircraft release to confuse radar.
+It works like [chaff](https://en.wikipedia.org/wiki/Chaff_(countermeasure)), the strips of foil aircraft release to confuse radar.
+
+**[Add to Firefox](https://addons.mozilla.org/en-US/firefox/addon/datatricker/)**
 
 Works in **Chrome, Edge and Firefox** (Manifest V3). No servers, no accounts, no tracking: everything runs and stays in your browser.
 
@@ -19,19 +21,19 @@ Works in **Chrome, Edge and Firefox** (Manifest V3). No servers, no accounts, no
 
 ## Features
 
-- **Decoy interests.** Chaff picks three made-up hobbies (gardener, birder, baker, astronomer, retro gamer and so on) and keeps each one for 4 to 14 days. A steady false interest is harder to filter out than random noise.
+- **Decoy interests.** dataTricker picks three made-up hobbies (gardener, birder, baker, astronomer, retro gamer and so on) and keeps each one for 4 to 14 days. A steady false interest is harder to filter out than random noise.
 - **Bargain hunter.** By default about 50% of sessions search for coupons, clearance and refurbished goods, sorted lowest price first.
 - **Human-like timing.** Sessions are spread across your active hours at random intervals, not on a fixed timer.
 - **Long, positive videos.** When YouTube decoys are on, searches can lean toward uplifting videos over 20 minutes, and a decoy that lands on a video stays 5 to 20 minutes.
 - **Background learning tab** (off by default). Keeps one muted tab playing educational YouTube videos one after another during active hours.
 - **Keeps your history clean.** Decoy pages are removed from your browser history, unless you had already visited them yourself.
-- **Activity log.** The popup shows every decoy search and page, and the hobbies Chaff is currently pretending to have.
+- **Activity log.** The popup shows every decoy search and page, and the hobbies dataTricker is currently pretending to have.
 
 ### What it won't do
 
 - **Click ads.** That costs advertisers money and can count as click fraud.
 - **Act on your accounts.** It never adds to cart, buys, bids, posts, logs in, follows, likes or fills in forms. Links that look like they might do any of that are skipped.
-- **Get around bot checks.** If a site shows a CAPTCHA, Chaff leaves that site alone for 24 hours.
+- **Get around bot checks.** If a site shows a CAPTCHA, dataTricker leaves that site alone for 24 hours.
 - **Fake sensitive interests** such as health, politics, religion or debt, because a false signal there could hurt you.
 - **Run in private/incognito windows.**
 
@@ -39,14 +41,16 @@ Works in **Chrome, Edge and Firefox** (Manifest V3). No servers, no accounts, no
 
 ## Getting it running
 
-You don't need to build anything. The extension is plain JavaScript and loads straight from the `extension` folder.
+**On Firefox, the easiest way is to install it from Mozilla: [Add to Firefox](https://addons.mozilla.org/en-US/firefox/addon/datatricker/).** Then skip to [Turn it on](#3-turn-it-on).
+
+For other browsers, or to run it from source, follow the steps below. You don't need to build anything. The extension is plain JavaScript and loads straight from the `extension` folder.
 
 ### 1. Get the code
 
 Either clone the repository:
 
 ```bash
-git clone https://github.com/<your-username>/chaff.git
+git clone https://github.com/LukasBraun2/dataTricker.git
 ```
 
 or, on the GitHub page, click **Code → Download ZIP** and unzip it somewhere you'll keep it. The browser loads the extension from that folder, so don't delete or move it afterwards.
@@ -58,9 +62,9 @@ or, on the GitHub page, click **Code → Download ZIP** and unzip it somewhere y
 1. Go to `chrome://extensions` (Edge: `edge://extensions`).
 2. Turn on **Developer mode** (top right in Chrome, left sidebar in Edge).
 3. Click **Load unpacked** and select the `extension` folder inside the project (the one that contains `manifest.json`).
-4. Optional: click the puzzle-piece icon in the toolbar and pin **Chaff** so it's easy to reach.
+4. Optional: click the puzzle-piece icon in the toolbar and pin **dataTricker** so it's easy to reach.
 
-Chrome may show a "Disable developer mode extensions" notice when it starts. Click away from it to keep Chaff running.
+Chrome may show a "Disable developer mode extensions" notice when it starts. Click away from it to keep dataTricker running.
 
 #### Firefox (temporary, for trying it out)
 
@@ -71,23 +75,25 @@ Firefox removes temporary add-ons when it closes. Firefox 140 or newer is requir
 
 #### Firefox (permanent)
 
+Most people should just use [Add to Firefox](https://addons.mozilla.org/en-US/firefox/addon/datatricker/). The steps below are only for signing your own modified build.
+
 Release versions of Firefox only keep add-ons signed by Mozilla. Signing is free, and the add-on doesn't have to be listed publicly.
 
 1. Create a developer account at <https://addons.mozilla.org/developers/>.
-2. Choose **Submit a New Add-on**, pick **On your own** as the distribution, and upload `chaff.zip`.
+2. Choose **Submit a New Add-on**, pick **On your own** as the distribution, and upload `dataTricker.zip`.
 3. Download the signed `.xpi` file and open it in Firefox (or drag it onto a Firefox window).
 
-If Mozilla says the add-on ID is already taken, change `browser_specific_settings.gecko.id` in `extension/manifest.json` to something unique (for example `chaff@yourname.example`), rebuild the zip (see [Packaging](#packaging)) and upload again.
+If Mozilla says the add-on ID is already taken, change `browser_specific_settings.gecko.id` in `extension/manifest.json` to something unique (for example `datatricker@yourname.example`), rebuild the zip (see [Packaging](#packaging)) and upload again.
 
 ### 3. Turn it on
 
-1. Click the Chaff icon in the toolbar.
-2. If you see **Allow access to websites (required)**, click it and accept. Chaff needs this to read search results and follow links in its own tab.
+1. Click the dataTricker icon in the toolbar.
+2. If you see **Allow access to websites (required)**, click it and accept. dataTricker needs this to read search results and follow links in its own tab.
 3. Tick **Running**.
 
-Nothing happens until you do this; Chaff is off when first installed. To see it work straight away, click **Run a session now** and watch the new muted tab. The log at the bottom of the popup shows what it did.
+Nothing happens until you do this; dataTricker is off when first installed. To see it work straight away, click **Run a session now** and watch the new muted tab. The log at the bottom of the popup shows what it did.
 
-Chaff only runs while your browser is open.
+dataTricker only runs while your browser is open.
 
 ---
 
@@ -97,10 +103,10 @@ All settings are in the popup and are saved as soon as you change them.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Running | off | Starts and stops Chaff. |
+| Running | off | Starts and stops dataTricker. |
 | Decoy sessions per day | 20 | How many decoy sessions to run per day (1–60). Each one is a search plus 1–3 clicks. |
 | Bargain-hunter share (%) | 50 | Share of sessions that hunt for deals instead of following a fake hobby. |
-| Active hours (24h) | 8 to 23 | When Chaff may run. Can wrap past midnight (e.g. 22 to 2). Setting both to the same hour means all day. |
+| Active hours (24h) | 8 to 23 | When dataTricker may run. Can wrap past midnight (e.g. 22 to 2). Setting both to the same hour means all day. |
 | Amazon and eBay region | .com | Which Amazon and eBay store to use (.com, .co.uk, .de, .ca, .com.au, .fr, .it, .es). |
 | Keep decoys out of my browser history | on | Deletes decoy pages from your browser's history. Pages you had already visited yourself are left alone. |
 | Feed decoys to | Google, Bing, Amazon, eBay | Which sites get decoy searches. YouTube and Walmart (US only) are off by default. |
@@ -108,7 +114,7 @@ All settings are in the popup and are saved as soon as you change them.
 | Positive, uplifting videos | on | Adds words like "wholesome" or "relaxing" to YouTube decoy searches. |
 | Keep a muted tab playing educational videos | off | Opens the background learning tab described above. |
 
-**Tip:** if you click on the decoy tab, Chaff treats it as yours and stops using it. If you close the video tab, videos pause for 30 minutes.
+**Tip:** if you click on the decoy tab, dataTricker treats it as yours and stops using it. If you close the video tab, videos pause for 30 minutes.
 
 ## Customizing
 
@@ -120,7 +126,7 @@ The fake hobbies, search phrases, shopping items, sites and video topics are all
 - `UPLIFTING`: words added to YouTube searches when "positive videos" is on.
 - `DEFAULTS`: the default settings.
 
-After editing, reload the extension: click the reload icon on Chaff's card in `chrome://extensions`, or **Reload** in Firefox's `about:debugging` page.
+After editing, reload the extension: click the reload icon on dataTricker's card in `chrome://extensions`, or **Reload** in Firefox's `about:debugging` page.
 
 Please keep sensitive topics (health, politics, religion, sexuality, money trouble) out of your personas. They can be used against you.
 
@@ -143,7 +149,7 @@ Please read these before turning it on.
 
 | Permission | Why |
 | --- | --- |
-| Access to all websites | To read links on search result pages and follow them in Chaff's own tab. |
+| Access to all websites | To read links on search result pages and follow them in dataTricker's own tab. |
 | `scripting` | To scroll and read links in the decoy tab. It never touches your other tabs. |
 | `history` | To remove decoy pages from your history. |
 | `storage` | To save your settings, the current fake hobbies and the activity log. |
@@ -171,7 +177,7 @@ The tests cover the pure logic in `extension/lib.js`: settings validation, sched
 ### Project layout
 
 ```
-chaff/
+dataTricker/
 ├── extension/          The extension itself (load this folder)
 │   ├── manifest.json   Extension manifest (Manifest V3, Chrome + Firefox)
 │   ├── background.js   Service worker: runs sessions and the video tab
@@ -180,21 +186,21 @@ chaff/
 │   ├── popup.html/.js  The toolbar popup
 │   └── gpc.json        Rule that adds the Sec-GPC header
 ├── test/lib.test.js    Unit tests
-├── chaff.zip           Packaged extension for Firefox signing
+├── dataTricker.zip     Packaged extension for Firefox signing
 └── package.json
 ```
 
 ### Packaging
 
-`chaff.zip` must contain the files of the `extension` folder at its top level, not the folder itself. After changing anything, rebuild it from inside the folder:
+`dataTricker.zip` must contain the files of the `extension` folder at its top level, not the folder itself. After changing anything, rebuild it from inside the folder:
 
 ```bash
 cd extension
-zip -r ../chaff.zip .
+zip -r ../dataTricker.zip .
 ```
 
 On Windows PowerShell:
 
 ```powershell
-Compress-Archive -Path extension\* -DestinationPath chaff.zip -Force
+Compress-Archive -Path extension\* -DestinationPath dataTricker.zip -Force
 ```
