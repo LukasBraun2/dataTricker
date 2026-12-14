@@ -152,7 +152,7 @@ async function tick(force = false) {
 
 // ---- Background video tab ----
 // One muted tab that keeps playing positive, educational YouTube videos, one after
-// another, for as long as Chaff is running and within active hours.
+// another, for as long as dataTricker is running and within active hours.
 
 // Runs inside the page. Must be self-contained. It leaves YouTube's own mute
 // setting alone unless the browser refuses to play with sound, because that
@@ -244,7 +244,7 @@ async function stepVideo(video, settings) {
   const p = videoProgress(video, state, videoCapMinutes(settings));
   if (p.next) return searchVideo(video, settings);
   if (p.stalls === 3) {
-    await log({ persona: "educational video", text: "The browser is holding the video until the tab has been shown once. Click the muted Chaff video tab once, then switch back." });
+    await log({ persona: "educational video", text: "The browser is holding the video until the tab has been shown once. Click the muted dataTricker video tab once, then switch back." });
   }
   await setVideo({ ...video, stalls: p.stalls, lastTime: p.lastTime });
   await scheduleVideo(p.wait);
@@ -272,7 +272,7 @@ async function videoTick() {
 let queue = Promise.resolve();
 function enqueue(fn) {
   const run = queue.then(fn).catch(async (e) => {
-    console.error("Chaff:", e);
+    console.error("dataTricker:", e);
     if ((await getSettings()).enabled) await schedule(5);
   });
   queue = run;
